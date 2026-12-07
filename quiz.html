@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Practice BUBT CSE course MCQs and earn SkillFlex leaderboard points.">
+    <title>Exam Prep Quiz | SkillFlex</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/session_auth.js" defer></script>
+    <script src="js/private_chat.js" defer></script>
+    <script src="js/quiz.js" defer></script>
+</head>
+<body class="auth-locked">
+    <header class="site-header"><nav class="navbar wrapper" aria-label="Main navigation">
+        <a class="brand" href="index.html"><span class="brand-mark">SF</span><span><strong>SkillFlex</strong><small>BUBT Campus Network</small></span></a>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="mainMenu"><li><a href="index.html">Home</a></li><li><a href="post-task.html">Post Task</a></li><li><a href="browse-tasks.html">Browse Tasks</a></li><li><a href="quiz.html" aria-current="page">Exam Prep</a></li><li><a href="#messages" data-open-chat>Messages</a></li><li><a href="wallet.html">Wallet</a></li></ul>
+        <button class="login-button" type="button" data-login-button><span class="login-icon" aria-hidden="true">○</span><span data-login-label>Student / Faculty Login</span></button>
+    </nav></header>
+
+    <main>
+        <section class="page-banner"><div class="wrapper"><p class="eyebrow light">BUBT exam preparation</p><h1>Course practice quiz</h1><p>Answer quick MCQs, receive instant feedback, and improve your weekly rank.</p></div></section>
+        <section class="section wrapper quiz-layout">
+            <article class="card quiz-card">
+                <div class="quiz-toolbar" style="flex-wrap: wrap;">
+                    <div class="form-group" style="min-width: 0; flex-basis: 100%;"><label for="courseSelect">Choose a course</label><select id="courseSelect"><option value="cse311">CSE 311: System Analysis &amp; Design</option><option value="cse313">CSE 313: Database Systems</option><option value="compiler-design">Compiler Design</option><option value="microprocessors">Microprocessors</option><option value="machine-learning">Machine Learning</option><option value="software-engineering">Software Engineering</option></select></div>
+                    <div class="form-group" style="min-width: 0; flex-basis: 100%;"><label for="customTopic">Custom course / topic (optional)</label><input id="customTopic" type="text" maxlength="200" placeholder="Or type any course / topic (e.g., Compiler Design, SQL Joins)..." aria-describedby="customTopicHint"><small id="customTopicHint">A custom topic takes priority over the selected course. Click New Quiz or press Enter to practice.</small></div>
+                    <button class="button primary-button" id="newQuizButton" type="button">New Quiz</button><span class="pill blue" id="questionCount">5 questions</span>
+                </div>
+                <h2 id="quizSubject" style="overflow-wrap: anywhere;">CSE 311: System Analysis &amp; Design</h2>
+                <p id="quizLoading" role="status" aria-live="polite" hidden>Preparing 5 practice questions…</p>
+                <form id="quizForm"><div id="quizQuestions"></div><button class="button primary-button" type="submit">Check my answers</button></form>
+                <div class="quiz-result" id="quizResult" role="status" aria-live="polite" hidden></div>
+            </article>
+            <aside>
+                <article class="card side-card quiz-tip"><span class="feature-icon">◎</span><h2>Quick revision tip</h2><p>Read every option before answering. Correct answers turn green and wrong selections turn red.</p><div class="progress-label"><span>Weekly goal</span><strong id="weeklyGoalText">3 / 5 quizzes</strong></div><div class="progress-track"><span id="weeklyGoalBar" style="width: 60%"></span></div></article>
+                <article class="card side-card leaderboard-card"><div class="card-heading"><div><p class="eyebrow">Campus standings</p><h2>Leaderboard</h2></div><span class="pill success">Live</span></div><ol id="leaderboardList" aria-live="polite"></ol></article>
+            </aside>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="wrapper footer-content"><div><strong>SkillFlex</strong><p>A BUBT campus community project.</p></div><p>© <span data-current-year></span> SkillFlex • Built by CSE students</p></div></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

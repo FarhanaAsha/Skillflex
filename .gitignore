@@ -1,0 +1,6 @@
+.venv/
+.tmp/
+__pycache__/
+*.pyc
+skillflex.db
+skillflex.db-journal

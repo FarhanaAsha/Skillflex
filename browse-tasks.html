@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse BUBT student tasks and submit a SkillFlex bid.">
+    <title>Browse Tasks | SkillFlex</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/session_auth.js" defer></script>
+    <script src="js/private_chat.js" defer></script>
+    <script src="js/tasks_bids.js" defer></script>
+</head>
+<body class="auth-locked">
+    <header class="site-header"><nav class="navbar wrapper" aria-label="Main navigation">
+        <a class="brand" href="index.html"><span class="brand-mark">SF</span><span><strong>SkillFlex</strong><small>BUBT Campus Network</small></span></a>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="mainMenu"><li><a href="index.html">Home</a></li><li><a href="post-task.html">Post Task</a></li><li><a href="browse-tasks.html" aria-current="page">Browse Tasks</a></li><li><a href="quiz.html">Exam Prep</a></li><li><a href="#messages" data-open-chat>Messages</a></li><li><a href="wallet.html">Wallet</a></li></ul>
+        <button class="login-button" type="button" data-login-button><span class="login-icon" aria-hidden="true">○</span><span data-login-label>Student / Faculty Login</span></button>
+    </nav></header>
+
+    <main>
+        <section class="page-banner"><div class="wrapper"><p class="eyebrow light">Freelancer module</p><h1>Browse available tasks</h1><p>Find work that matches your skills, schedule, and preferred budget.</p></div></section>
+        <section class="section wrapper">
+            <div class="toolbar card">
+                <div><strong id="taskResultCount">0 tasks available</strong><small>Showing open campus requests</small></div>
+                <div class="toolbar-controls"><label class="sr-only" for="taskSearch">Search tasks</label><input id="taskSearch" type="search" placeholder="Search task title..."><label class="sr-only" for="taskFilter">Filter category</label><select id="taskFilter"><option value="All">All categories</option><option>Academic</option><option>Programming</option><option>Design</option><option>LaTeX</option><option>Research Assistance</option></select></div>
+            </div>
+            <aside class="integrity-banner" aria-label="Academic integrity reminder">
+                <span class="integrity-icon" aria-hidden="true">i</span>
+                <p><strong>Academic use only.</strong> SkillFlex strictly promotes Peer Tutoring, Debugging, and Technical Consultation. Direct submission of third-party work for exams/graded labs is against campus policy. <button class="policy-link" type="button" data-policy-button>Academic Integrity Policy</button></p>
+            </aside>
+            <div class="button-row"><button id="refreshTasks" class="button quiet-button" type="button">Refresh tasks &amp; bids</button></div>
+            <div class="task-grid" id="taskFeed" aria-live="polite"></div>
+            <p class="empty-message" id="emptyTasks" hidden>No tasks match your search.</p>
+        </section>
+    </main>
+
+    <dialog class="modal" id="bidModal" aria-labelledby="bidTitle">
+        <div class="modal-header"><div><p class="eyebrow">Submit a proposal</p><h2 id="bidTitle">Bid on this task</h2></div><button class="modal-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+        <p class="selected-task" id="bidTaskName"></p>
+        <p id="bidIdentity"></p>
+        <form id="bidForm"><input type="hidden" id="bidTaskId" name="taskId"><div class="form-group"><label for="bidAmount">Your bid (BDT)</label><div class="input-prefix"><span>৳</span><input id="bidAmount" name="amount" type="number" min="100" step="50" required></div></div><div class="form-group"><label for="bidDays">Delivery time (days)</label><input id="bidDays" name="deliveryDays" type="number" min="1" max="30" value="3" required></div><div class="form-group"><label for="bidMessage">Short message</label><textarea id="bidMessage" name="message" rows="4" maxlength="250" placeholder="Explain how you will complete the task..." required></textarea></div><div class="modal-actions"><button class="button quiet-button" type="button" data-close-dialog>Cancel</button><button class="button primary-button" type="submit">Send bid</button></div></form>
+    </dialog>
+    <footer class="site-footer"><div class="wrapper footer-content"><div><strong>SkillFlex</strong><p>A BUBT campus community project.</p></div><p>© <span data-current-year></span> SkillFlex • Built by CSE students</p></div></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

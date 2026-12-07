@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkillFlex is a campus micro-task and exam preparation network for BUBT students.">
+    <title>SkillFlex | BUBT Campus Network</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/session_auth.js" defer></script>
+    <script src="js/private_chat.js" defer></script>
+</head>
+<body class="auth-locked">
+    <header class="site-header">
+        <nav class="navbar wrapper" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="SkillFlex home">
+                <span class="brand-mark" aria-hidden="true">SF</span>
+                <span><strong>SkillFlex</strong><small>BUBT Campus Network</small></span>
+            </a>
+            <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainMenu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="mainMenu">
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="post-task.html">Post Task</a></li>
+                <li><a href="browse-tasks.html">Browse Tasks</a></li>
+                <li><a href="quiz.html">Exam Prep</a></li>
+                <li><a href="#messages" data-open-chat>Messages</a></li><li><a href="wallet.html">Wallet</a></li>
+            </ul>
+            <button class="login-button" type="button" data-login-button>
+                <span class="login-icon" aria-hidden="true">○</span>
+                <span data-login-label>Student / Faculty Login</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrapper hero-layout">
+                <div class="hero-copy">
+                    <p class="eyebrow light">Learn. Earn. Collaborate.</p>
+                    <h1>Campus skills meet real opportunities.</h1>
+                    <p>Post academic micro-tasks, offer your skills, prepare for exams, and manage payments in one trusted BUBT student network.</p>
+                    <div class="button-row">
+                        <a class="button gold-button" href="browse-tasks.html">Find a task</a>
+                        <a class="button outline-button" href="post-task.html">Post a task</a>
+                    </div>
+                    <div class="trust-row"><span>✓ BUBT email verified</span><span>✓ Protected payments</span></div>
+                </div>
+                <aside class="card welcome-card" aria-label="Student activity summary">
+                    <div class="profile-row">
+                        <div class="avatar" id="welcomeAvatar" aria-hidden="true">SF</div>
+                        <div><strong id="welcomeName">Welcome to SkillFlex</strong><small id="welcomeDepartment">Verify your BUBT identity to continue</small></div>
+                        <span class="online-dot" title="Online"></span>
+                    </div>
+                    <div class="stat-grid">
+                        <div><strong id="homeTaskCount">6</strong><span>Open tasks</span></div>
+                        <div><strong>৳8.4K</strong><span>Earned</span></div>
+                        <div><strong>4.8</strong><span>Rating</span></div>
+                    </div>
+                    <div class="activity-item"><span class="activity-icon">⌁</span><div><strong>Database ERD Design</strong><small>New task • ৳1,200</small></div><span class="pill success">Open</span></div>
+                    <div class="activity-item"><span class="activity-icon">✓</span><div><strong>Quiz streak</strong><small>3 courses completed</small></div><span class="pill blue">+60 pts</span></div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section wrapper" aria-labelledby="featuresTitle">
+            <div class="section-heading centered">
+                <p class="eyebrow">Student workspace</p>
+                <h2 id="featuresTitle">Everything you need in one place</h2>
+                <p>Each SkillFlex module is separated into a focused page that is easy to present and extend.</p>
+            </div>
+            <div class="feature-grid">
+                <a class="card feature-card" href="post-task.html"><span class="feature-icon">＋</span><span class="tag">Client module</span><h3>Post a micro-task</h3><p>Describe your requirement, budget, category, and deadline.</p><strong>Open module →</strong></a>
+                <a class="card feature-card" href="browse-tasks.html"><span class="feature-icon">⌕</span><span class="tag">Freelancer module</span><h3>Browse &amp; bid</h3><p>Find campus work that matches your skills and submit a proposal.</p><strong>View tasks →</strong></a>
+                <a class="card feature-card" href="quiz.html"><span class="feature-icon">✓</span><span class="tag">Exam preparation</span><h3>Practice MCQs</h3><p>Test course knowledge and climb the student leaderboard.</p><strong>Start quiz →</strong></a>
+                <a class="card feature-card" href="wallet.html"><span class="feature-icon">৳</span><span class="tag">Secure payments</span><h3>Escrow wallet</h3><p>Review protected funds, earnings, fees, and transactions.</p><strong>Open wallet →</strong></a>
+            </div>
+        </section>
+
+        <section class="section soft-section" aria-labelledby="workflowTitle">
+            <div class="wrapper">
+                <div class="section-heading centered"><p class="eyebrow">Simple workflow</p><h2 id="workflowTitle">From task to trusted payment</h2></div>
+                <ol class="workflow-grid">
+                    <li><span>01</span><h3>Post</h3><p>A verified student adds a task with clear details.</p></li>
+                    <li><span>02</span><h3>Bid</h3><p>Skilled students submit offers through the task feed.</p></li>
+                    <li><span>03</span><h3>Deliver</h3><p>The selected freelancer completes the agreed work.</p></li>
+                    <li><span>04</span><h3>Release</h3><p>Escrow is released after the client approves delivery.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section wrapper feedback-layout" aria-labelledby="feedbackTitle">
+            <div>
+                <div class="section-heading"><p class="eyebrow">Community feedback</p><h2 id="feedbackTitle">Rate a completed task</h2><p>Reviews help keep SkillFlex fair and reliable.</p></div>
+                <form class="card form-card" id="reviewForm">
+                    <fieldset class="rating-field"><legend>Your rating</legend><div class="star-rating" aria-label="Choose a rating">
+                        <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                        <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                        <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                        <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                        <input type="radio" id="star1" name="rating" value="1" required><label for="star1">★</label>
+                    </div></fieldset>
+                    <div class="form-group"><label for="reviewText">Short review</label><textarea id="reviewText" name="reviewText" rows="4" maxlength="300" placeholder="How was your experience?" required></textarea></div>
+                    <button class="button primary-button" type="submit">Submit review</button>
+                </form>
+            </div>
+            <aside class="card support-card"><span class="feature-icon danger">!</span><h2>Need help?</h2><p>Raise a dispute if a task or payment does not go as agreed. Escrow remains protected during review.</p><ul><li>Both students can provide evidence</li><li>Support reviews the task history</li><li>Resolution within 2–3 working days</li></ul><button class="button danger-button" id="raiseDisputeButton" type="button">Raise dispute</button></aside>
+        </section>
+    </main>
+
+    <footer class="site-footer"><div class="wrapper footer-content"><div><strong>SkillFlex</strong><p>A BUBT campus community project.</p></div><p>© <span data-current-year></span> SkillFlex • Built by CSE students</p></div></footer>
+    <dialog class="modal notification-modal" id="disputeModal" aria-labelledby="disputeTitle"><button class="modal-close corner-close" type="button" data-close-dialog aria-label="Close">×</button><span class="large-alert">!</span><h2 id="disputeTitle">Dispute request started</h2><p>Your escrow funds remain protected. Send the task ID and supporting details to <strong>support@skillflex.edu.bd</strong>.</p><button class="button primary-button" type="button" data-close-dialog>Got it</button></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

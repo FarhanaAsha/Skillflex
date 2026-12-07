@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Post a student micro-task on SkillFlex.">
+    <title>Post a Task | SkillFlex</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/session_auth.js" defer></script>
+    <script src="js/private_chat.js" defer></script>
+    <script src="js/tasks_bids.js" defer></script>
+</head>
+<body class="auth-locked">
+    <header class="site-header"><nav class="navbar wrapper" aria-label="Main navigation">
+        <a class="brand" href="index.html"><span class="brand-mark">SF</span><span><strong>SkillFlex</strong><small>BUBT Campus Network</small></span></a>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="mainMenu"><li><a href="index.html">Home</a></li><li><a href="post-task.html" aria-current="page">Post Task</a></li><li><a href="browse-tasks.html">Browse Tasks</a></li><li><a href="quiz.html">Exam Prep</a></li><li><a href="#messages" data-open-chat>Messages</a></li><li><a href="wallet.html">Wallet</a></li></ul>
+        <button class="login-button" type="button" data-login-button><span class="login-icon" aria-hidden="true">○</span><span data-login-label>Student / Faculty Login</span></button>
+    </nav></header>
+
+    <main>
+        <section class="page-banner"><div class="wrapper"><p class="eyebrow light">Client module</p><h1>Post a micro-task</h1><p>Share the work you need and receive bids from verified BUBT students.</p></div></section>
+        <section class="section wrapper two-column-layout">
+            <div>
+                <div class="section-heading"><h2>Task details</h2><p>Use a clear title and a realistic campus deadline.</p></div>
+                <form class="card form-card task-form" id="taskForm">
+                    <div class="form-group full-field"><label for="taskTitle">Task title</label><input id="taskTitle" name="taskTitle" type="text" minlength="5" maxlength="80" placeholder="e.g., Create a database ER diagram" required></div>
+                    <div class="form-group"><label for="taskCategory">Category</label><select id="taskCategory" name="taskCategory" required><option value="">Select a category</option><option>Academic</option><option>Programming</option><option>Design</option><option>LaTeX</option></select></div>
+                    <div class="form-group"><label for="taskBudget">Budget (BDT)</label><div class="input-prefix"><span>৳</span><input id="taskBudget" name="taskBudget" type="number" min="100" step="50" placeholder="1000" required></div></div>
+                    <div class="form-group full-field"><label for="taskDeadline">Deadline</label><input id="taskDeadline" name="taskDeadline" type="date" required></div>
+                    <div class="form-group full-field"><label for="taskDescription">Task description</label><textarea id="taskDescription" name="taskDescription" rows="5" minlength="15" maxlength="500" placeholder="Explain the expected output and any course requirements..." required></textarea><small class="field-help">Do not share personal passwords or private account details.</small></div>
+                    <div class="full-field button-row"><button class="button primary-button" type="submit">Post task now</button><a class="button quiet-button" href="browse-tasks.html">View task feed</a></div>
+                </form>
+                <aside class="integrity-banner" aria-label="Academic integrity reminder">
+                    <span class="integrity-icon" aria-hidden="true">i</span>
+                    <p><strong>Academic use only.</strong> SkillFlex strictly promotes Peer Tutoring, Debugging, and Technical Consultation. Direct submission of third-party work for exams/graded labs is against campus policy. <button class="policy-link" type="button" data-policy-button>Academic Integrity Policy</button></p>
+                </aside>
+            </div>
+            <aside>
+                <article class="card side-card"><span class="feature-icon">✓</span><h2>Before you post</h2><ol class="check-list"><li>Use a specific task title</li><li>Choose the closest category</li><li>Set a fair student budget</li><li>Allow enough time for delivery</li></ol></article>
+                <article class="card side-card recent-card"><div class="card-heading"><h2>Recently posted</h2><span class="pill blue">Local demo</span></div><div id="recentTasks"><p class="empty-message">Your new tasks will appear here.</p></div></article>
+            </aside>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="wrapper footer-content"><div><strong>SkillFlex</strong><p>A BUBT campus community project.</p></div><p>© <span data-current-year></span> SkillFlex • Built by CSE students</p></div></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

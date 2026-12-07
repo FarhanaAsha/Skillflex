@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review SkillFlex escrow balances and transaction history.">
+    <title>Escrow Wallet | SkillFlex</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/session_auth.js" defer></script>
+    <script src="js/private_chat.js" defer></script>
+    <script src="js/escrow_wallet.js" defer></script>
+</head>
+<body class="auth-locked">
+    <header class="site-header"><nav class="navbar wrapper" aria-label="Main navigation">
+        <a class="brand" href="index.html"><span class="brand-mark">SF</span><span><strong>SkillFlex</strong><small>BUBT Campus Network</small></span></a>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="mainMenu"><li><a href="index.html">Home</a></li><li><a href="post-task.html">Post Task</a></li><li><a href="browse-tasks.html">Browse Tasks</a></li><li><a href="quiz.html">Exam Prep</a></li><li><a href="#messages" data-open-chat>Messages</a></li><li><a href="wallet.html" aria-current="page">Wallet</a></li></ul>
+        <button class="login-button" type="button" data-login-button><span class="login-icon" aria-hidden="true">○</span><span data-login-label>Student / Faculty Login</span></button>
+    </nav></header>
+
+    <main>
+        <section class="page-banner"><div class="wrapper"><p class="eyebrow light">Secure escrow</p><h1>Wallet dashboard</h1><p>Track protected funds, platform fees, earnings, and recent campus transactions.</p></div></section>
+        <section class="section wrapper">
+            <div class="wallet-grid">
+                <article class="card balance-card"><span class="wallet-icon">▣</span><div><p>Locked Amount <small>(In Escrow)</small></p><strong id="lockedAmount">—</strong></div><span class="pill warning" id="activeEscrows">Loading</span></article>
+                <article class="card balance-card"><span class="wallet-icon">%</span><div><p>Platform Fee <small>(15% of payouts)</small></p><strong id="platformFee">—</strong></div><span class="pill blue">Collected</span></article>
+                <article class="card balance-card accent-card"><span class="wallet-icon">৳</span><div><p>Available Balance</p><strong id="availableBalance">—</strong></div><button class="small-button" id="withdrawButton" type="button" disabled>Withdraw</button></article>
+            </div>
+            <section class="card transaction-card" aria-labelledby="taskEscrowsTitle">
+                <div class="card-heading"><div><p class="eyebrow">Client approval</p><h2 id="taskEscrowsTitle">Task escrows</h2><p>Client funds stay locked until completed work is approved. The member receives the payout after a 15% platform fee.</p></div></div>
+                <div id="walletEscrows"></div>
+            </section>
+            <div class="card transaction-card">
+                <div class="card-heading"><div><p class="eyebrow">Account activity</p><h2>Transaction history</h2><p>Task payments, escrow movements, and withdrawals.</p></div><div class="button-row"><button class="button quiet-button" id="releaseEscrowButton" type="button" disabled>Simulate task approval</button><button class="button primary-button" id="downloadButton" type="button" disabled>Download CSV</button></div></div>
+                <p id="walletActionHint"></p><p id="walletStatus" role="status" aria-live="polite"></p><button class="button quiet-button" id="walletRetryButton" type="button" hidden>Retry loading wallet</button>
+                <div class="table-scroll"><table><thead><tr><th scope="col">Transaction</th><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Amount</th></tr></thead><tbody id="transactionBody"></tbody></table></div>
+            </div>
+            <aside class="security-note"><strong>Escrow protection</strong><p>Funds are locked until the client approves delivery. A 15% platform fee is recorded when payment is released.</p></aside>
+        </section>
+    </main>
+    <dialog class="modal" id="withdrawModal" aria-labelledby="withdrawTitle">
+        <div class="modal-header"><h2 id="withdrawTitle">Withdraw funds</h2><button class="modal-close" type="button" data-close-dialog aria-label="Close withdrawal">&times;</button></div>
+        <p id="withdrawAvailable"></p>
+        <form id="withdrawForm" novalidate>
+            <div class="form-group"><label for="withdrawAmount">Amount (BDT)</label><input id="withdrawAmount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></div>
+            <p id="withdrawError" class="withdraw-error" role="alert"></p>
+            <div class="modal-actions"><button class="button quiet-button" type="button" data-close-dialog>Cancel</button><button class="button primary-button" type="submit">Withdraw</button></div>
+        </form>
+    </dialog>
+    <footer class="site-footer"><div class="wrapper footer-content"><div><strong>SkillFlex</strong><p>A BUBT campus community project.</p></div><p>© <span data-current-year></span> SkillFlex • Built by CSE students</p></div></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
